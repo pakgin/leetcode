@@ -1,0 +1,14 @@
+input:
+12
+output:
+true
+
+input:
+1
+output:
+false
+
+input:
+19
+output:
+false
