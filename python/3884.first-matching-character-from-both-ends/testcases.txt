@@ -1,0 +1,14 @@
+input:
+"abcacbd"
+output:
+1
+
+input:
+"abc"
+output:
+1
+
+input:
+"abcdab"
+output:
+-1
