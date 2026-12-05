@@ -1,0 +1,14 @@
+input:
+"abc"
+output:
+"c"
+
+input:
+"adcb"
+output:
+""
+
+input:
+"zadb"
+output:
+"db"
