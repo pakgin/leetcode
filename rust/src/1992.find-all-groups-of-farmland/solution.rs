@@ -8,48 +8,39 @@ use leetgo_rs::*;
 struct Solution;
 
 // @lc code=begin
-use std::cmp::max;
-use std::collections::{HashSet, VecDeque};
 
 impl Solution {
-    pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
-        let n = land.len();
-        let m = land[0].len();
-        let mut seen = HashSet::<(i32, i32)>::new();
-        let mut ans = Vec::<Vec<i32>>::new();
+    pub fn find_farmland(mut land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
+        let m = land.len();
+        let n = land[0].len();
+        let mut res = Vec::new();
 
-        const DIRS: [(i32, i32); 4] = [(-1, 0), (1, 0), (0, -1), (0, 1)];
+        for row1 in 0..m {
+            for col1 in 0..n {
+                if land[row1][col1] != 0 {
+                    let mut x = row1;
+                    let mut y = col1;
 
-        for i in 0..n {
-            for j in 0..m {
-                if land[i][j] == 1 && !seen.contains(&(i as i32, j as i32)) {
-                    seen.insert((i as i32, j as i32));
-                    let mut q = VecDeque::<(i32, i32)>::new();
-                    q.push_back((i as i32, j as i32));
-                    let (mut bi, mut bj) = (i as i32, j as i32);
-                    while let Some((x, y)) = q.pop_front() {
-                        bi = max(bi, x);
-                        bj = max(bj, y);
-                        for (dx, dy) in DIRS.iter() {
-                            let (nx, ny) = (x + dx, y + dy);
-                            if 0 <= nx
-                                && nx < n as i32
-                                && 0 <= ny
-                                && ny < m as i32
-                                && land[nx as usize][ny as usize] == 1
-                                && !seen.contains(&(nx, ny))
-                            {
-                                seen.insert((nx, ny));
-                                q.push_back((nx, ny));
-                            }
+                    while x < m && land[x][col1] != 0 {
+                        y = col1;
+                        while y < n && land[x][y] != 0 {
+                            land[x][y] = 0;
+                            y += 1;
                         }
+                        x += 1;
                     }
-                    ans.push(vec![i as i32, j as i32, bi, bj]);
+
+                    res.push(vec![
+                        row1 as i32,
+                        col1 as i32,
+                        (x - 1) as i32,
+                        (y - 1) as i32,
+                    ]);
                 }
             }
         }
 
-        ans
+        res
     }
 }
 
