@@ -1,0 +1,17 @@
+input:
+"iloveleetcode"
+["i","love","leetcode","apples"]
+output:
+true
+
+input:
+"iloveleetcode"
+["apples","i","love","leetcode"]
+output:
+false
+
+input:
+"applebananacookie"
+["banana","apple","cookie"]
+output:
+false
