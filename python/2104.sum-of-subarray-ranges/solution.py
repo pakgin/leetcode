@@ -3,22 +3,25 @@
 # https://leetcode.com/problems/sum-of-subarray-ranges/
 
 from typing import *
+
 from leetgo_py import *
 
 # @lc code=begin
+
 
 class Solution:
     def subArrayRanges(self, nums: List[int]) -> int:
         ans = 0
         for i in range(len(nums)):
-            min_val = float('inf')
-            max_val = float('-inf')
+            min_val = float("inf")
+            max_val = float("-inf")
             for j in range(i, len(nums)):
                 min_val = min(min_val, nums[j])
                 max_val = max(max_val, nums[j])
 
                 ans += max_val - min_val
-        return ans
+        return int(ans)
+
 
 # @lc code=end
 
