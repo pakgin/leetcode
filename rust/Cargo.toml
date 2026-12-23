@@ -2,6 +2,10 @@
 name = 'find-all-groups-of-farmland'
 path = 'src/1992.find-all-groups-of-farmland/solution.rs'
 
+[[bin]]
+name = 'total-appeal-of-a-string'
+path = 'src/2262.total-appeal-of-a-string/solution.rs'
+
 [dependencies]
 anyhow = '1.0.79'
 leetgo-rs = '0.2.2'
