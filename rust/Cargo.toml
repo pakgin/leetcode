@@ -1,10 +1,18 @@
 [[bin]]
+name = 'bulb-switcher'
+path = 'src/0319.bulb-switcher/solution.rs'
+
+[[bin]]
 name = 'find-all-groups-of-farmland'
 path = 'src/1992.find-all-groups-of-farmland/solution.rs'
 
 [[bin]]
 name = 'total-appeal-of-a-string'
 path = 'src/2262.total-appeal-of-a-string/solution.rs'
+
+[[bin]]
+name = 'toggle-light-bulbs'
+path = 'src/3842.toggle-light-bulbs/solution.rs'
 
 [dependencies]
 anyhow = '1.0.79'
