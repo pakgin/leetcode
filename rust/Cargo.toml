@@ -14,6 +14,10 @@ path = 'src/2262.total-appeal-of-a-string/solution.rs'
 name = 'toggle-light-bulbs'
 path = 'src/3842.toggle-light-bulbs/solution.rs'
 
+[[bin]]
+name = 'traffic-signal-color'
+path = 'src/3894.traffic-signal-color/solution.rs'
+
 [dependencies]
 anyhow = '1.0.79'
 leetgo-rs = '0.2.2'
